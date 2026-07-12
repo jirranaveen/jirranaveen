@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen Jirra — Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:          #FAFAFF;
+    --panel:       #FFFFFF;
+    --ink:         #191B2E;
+    --muted:       #666B87;
+    --line:        #E8E8F5;
+    --primary:     #6C5CE7;
+    --primary-dk:  #4C3FC7;
+    --primary-soft:#EFECFE;
+    --coral:       #FF7A59;
+    --coral-soft:  #FFEDE7;
+    --radius: 16px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ font-family:'Manrope', sans-serif; margin:0; letter-spacing:-0.01em; }
+  a{ color:var(--primary); text-decoration:none; }
+  ::selection{ background:var(--primary); color:#fff; }
+
+  .wrap{ max-width:960px; margin:0 auto; padding:0 28px; position:relative; z-index:1; }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- ambient blobs ---------- */
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(70px);
+    z-index:0; pointer-events:none; opacity:0.35;
+    animation: drift 18s ease-in-out infinite;
+  }
+  .blob.b1{ width:420px; height:420px; background:var(--primary); top:-140px; left:-120px; }
+  .blob.b2{ width:360px; height:360px; background:var(--coral); bottom:-120px; right:-100px; animation-delay:-6s; }
+  @keyframes drift{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(40px,30px) scale(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce){ .blob{ animation:none; } }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,255,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; padding:18px 28px; position:relative; }
+  nav .mark{ font-weight:800; font-size:1rem; }
+  nav .mark span{ color:var(--primary); }
+  nav ul{ list-style:none; display:flex; gap:26px; margin:0; padding:0; }
+  nav li{ position:relative; }
+  nav a{
+    color:var(--muted); font-size:0.88rem; font-weight:500;
+    padding-bottom:4px; position:relative;
+  }
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--primary); transition:width .25s ease;
+  }
+  nav a:hover{ color:var(--ink); }
+  nav a:hover::after{ width:100%; }
+
+  .menu-btn{
+    display:none; flex-direction:column; gap:5px;
+    width:32px; height:32px; padding:6px; border:none; background:none;
+    cursor:pointer; z-index:60;
+  }
+  .menu-btn span{
+    display:block; width:100%; height:2px; background:var(--ink);
+    border-radius:2px; transition:transform .25s ease, opacity .25s ease;
+  }
+  .menu-btn.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2){ opacity:0; }
+  .menu-btn.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width:700px){
+    nav ul{
+      display:flex; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--panel); border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    nav ul.open{ max-height:320px; }
+    nav li{ width:100%; }
+    nav a{ display:block; padding:14px 28px; }
+    nav a::after{ display:none; }
+    nav a:hover{ background:var(--primary-soft); }
+    .menu-btn{ display:flex; }
+  }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--primary-soft); color:var(--primary-dk);
+    font-size:0.8rem; font-weight:600;
+    padding:6px 14px; border-radius:999px;
+  }
+  .badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(108,92,231,0.5); }
+    70%{ box-shadow:0 0 0 8px rgba(108,92,231,0); }
+    100%{ box-shadow:0 0 0 0 rgba(108,92,231,0); }
+  }
+  @media (prefers-reduced-motion: reduce){ .badge .dot{ animation:none; } }
+
+  .hero{ padding:88px 0 60px; }
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.2rem);
+    line-height:1.12;
+    margin-top:22px;
+    max-width:16ch;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg, var(--primary), var(--coral));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.sub{ color:var(--muted); font-size:1.08rem; max-width:58ch; margin-top:18px; }
+  .hero .meta{ display:flex; flex-wrap:wrap; gap:18px; margin-top:28px; font-size:0.9rem; color:var(--muted); }
+  .hero .meta a{ color:var(--ink); font-weight:500; }
+  .hero .meta a:hover{ color:var(--primary); }
+
+  .stat-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:44px; }
+  @media (max-width:640px){ .stat-row{ grid-template-columns:1fr; } }
+  .stat{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .stat:hover{ transform:translateY(-3px); border-color:var(--primary); box-shadow:0 10px 24px rgba(108,92,231,0.12); }
+  .stat .n{ font-family:'Manrope', sans-serif; font-weight:800; font-size:1.3rem; }
+  .stat .l{ color:var(--muted); font-size:0.82rem; margin-top:4px; }
+
+  section{ padding:56px 0; }
+  section.divider{ border-top:1px solid var(--line); }
+
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:30px; flex-wrap:wrap; gap:10px; }
+  .section-head h2{ font-size:1.5rem; }
+  .section-head .count{ color:var(--muted); font-size:0.85rem; }
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card + .card{ margin-top:16px; }
+  .card:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(25,27,46,0.07); border-color:var(--line); }
+
+  .stack-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:12px; }
+  .stack-chip{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; font-weight:600; font-size:0.9rem;
+    display:flex; align-items:center; gap:10px;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .stack-chip:hover{ transform:translateY(-2px) scale(1.02); border-color:var(--primary); background:var(--primary-soft); }
+  .stack-chip .sw{ width:9px; height:9px; border-radius:50%; background:var(--primary); flex:none; }
+  .soft-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .soft-pill{
+    background:var(--coral-soft); color:#B3441E; font-size:0.82rem; font-weight:600;
+    padding:6px 14px; border-radius:999px; transition:transform .18s ease;
+  }
+  .soft-pill:hover{ transform:translateY(-2px); }
+
+  .project-card .tag{
+    display:inline-block; background:var(--primary-soft); color:var(--primary-dk);
+    font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    padding:4px 10px; border-radius:6px; margin-bottom:12px;
+  }
+  .project-card.coral .tag{ background:var(--coral-soft); color:#B3441E; }
+  .project-card h3{ font-size:1.2rem; }
+  .project-card ul{ margin:14px 0 0; padding-left:20px; color:var(--muted); font-size:0.94rem; }
+  .project-card li{ margin-bottom:6px; }
+
+  .job-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; }
+  .job-head h3{ font-size:1.1rem; }
+  .job-head .when{ color:var(--muted); font-size:0.85rem; font-weight:500; }
+  .job .org{ color:var(--primary); font-weight:600; font-size:0.92rem; margin-top:4px; }
+  .job ul{ margin:16px 0 0; padding-left:20px; color:var(--muted); font-size:0.94rem; }
+  .job li{ margin-bottom:7px; }
+
+  .edu-row{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .edu-row + .edu-row{ border-top:1px solid var(--line); margin-top:16px; padding-top:16px; }
+  .edu-row h3{ font-size:1.02rem; }
+  .edu-row .school{ color:var(--muted); font-size:0.88rem; margin-top:3px; }
+  .edu-row .score{
+    background:var(--primary-soft); color:var(--primary-dk); font-weight:700; font-size:0.82rem;
+    padding:5px 12px; border-radius:8px; white-space:nowrap;
+  }
+  .edu-row .when{ color:var(--muted); font-size:0.82rem; white-space:nowrap; }
+
+  .misc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:640px){ .misc-grid{ grid-template-columns:1fr; } }
+  .misc-grid .card h4{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px; font-weight:700; }
+  .misc-grid .card p{ margin:0; font-size:0.95rem; }
+
+  footer{ padding:60px 0 70px; text-align:center; }
+  footer .card{ display:inline-block; text-align:left; padding:34px 40px; }
+  footer h2{ font-size:1.6rem; }
+  footer p{ color:var(--muted); margin-top:10px; }
+  .contact-row{ margin-top:22px; display:flex; gap:22px; flex-wrap:wrap; font-size:0.9rem; font-weight:600; }
+  .contact-row a{ transition:color .18s ease; }
+  .contact-row a:hover{ color:var(--coral); }
+  .fine{ margin-top:60px; text-align:center; color:var(--muted); font-size:0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<header>
+  <nav class="wrap">
+    <div class="mark">NAVEEN<span>.</span>JIRRA</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="navList">
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge reveal"><span class="dot"></span>Open to opportunities</span>
+    <h1 class="reveal">AI &amp; software engineer, <span class="grad">graduating May 2026</span></h1>
+    <p class="sub reveal">Final-year Computer Science graduate specializing in Artificial Intelligence, with hands-on work in machine learning, computer vision, and secure software development.</p>
+    <div class="meta reveal">
+      <span>Nellore, Andhra Pradesh, India</span>
+      <a href="mailto:jirranaveen961@gmail.com">jirranaveen961@gmail.com</a>
+      <a href="tel:+917075483482">+91 70754 83482</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat reveal"><div class="n">B.Tech</div><div class="l">CSE — Artificial Intelligence, Parul University</div></div>
+      <div class="stat reveal"><div class="n">2</div><div class="l">Applied AI &amp; security projects</div></div>
+      <div class="stat reveal"><div class="n">4 mo</div><div class="l">ServiceNow platform internship</div></div>
+    </div>
+  </section>
+
+  <section class="divider" id="stack">
+    <div class="section-head reveal"><h2>Technical stack</h2></div>
+    <div class="stack-grid">
+      <div class="stack-chip reveal"><span class="sw"></span>Java</div>
+      <div class="stack-chip reveal"><span class="sw"></span>Python</div>
+      <div class="stack-chip reveal"><span class="sw"></span>Spring Boot</div>
+      <div class="stack-chip reveal"><span class="sw"></span>SQL</div>
+      <div class="stack-chip reveal"><span class="sw"></span>HTML</div>
+      <div class="stack-chip reveal"><span class="sw"></span>Data Analysis</div>
+      <div class="stack-chip reveal"><span class="sw"></span>Root Cause Analysis</div>
+    </div>
+    <div class="soft-row">
+      <span class="soft-pill reveal">Leadership</span>
+      <span class="soft-pill reveal">Team collaboration</span>
+      <span class="soft-pill reveal">Problem-solving</span>
+    </div>
+  </section>
+
+  <section class="divider" id="projects">
+    <div class="section-head reveal"><h2>Projects</h2><span class="count">2 shipped</span></div>
+
+    <div class="card project-card reveal">
+      <span class="tag">Computer vision</span>
+      <h3>Mouse cursor control using eye movements</h3>
+      <ul>
+        <li>Built a computer-vision app that drives cursor movement from real-time eye tracking.</li>
+        <li>Implemented facial landmark and eye-movement detection running live.</li>
+        <li>Tuned an image-processing pipeline for cursor accuracy and responsiveness.</li>
+        <li>Designed as a hands-free accessibility solution for human-computer interaction.</li>
+      </ul>
+    </div>
+
+    <div class="card project-card coral reveal">
+      <span class="tag">Security</span>
+      <h3>Secure login system using cryptography</h3>
+      <ul>
+        <li>Designed an authentication and login management system with security as the core requirement.</li>
+        <li>Implemented password hashing and encryption to protect stored credentials.</li>
+        <li>Applied cryptographic methods for user validation and data confidentiality.</li>
+        <li>Built secure session handling to prevent unauthorized access.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="divider" id="experience">
+    <div class="section-head reveal"><h2>Experience</h2></div>
+    <div class="card job reveal">
+      <div class="job-head">
+        <h3>ServiceNow Platform Intern</h3>
+        <span class="when">Jan 2026 – Apr 2026</span>
+      </div>
+      <div class="org">Techtroop Solutions Pvt. Ltd., Hyderabad</div>
+      <ul>
+        <li>Worked across core ServiceNow modules: ITSM, ITAM, and ITOM.</li>
+        <li>Completed structured training and delivered technical projects involving platform customization and automated workflows.</li>
+        <li>Partnered with internal teams to meet project requirements while holding a high bar for quality and efficiency.</li>
+        <li>Picked up the ServiceNow ecosystem quickly across a range of functional areas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="divider" id="education">
+    <div class="section-head reveal"><h2>Education</h2></div>
+    <div class="card reveal">
+      <div class="edu-row">
+        <div>
+          <h3>B.Tech, CSE — Artificial Intelligence</h3>
+          <div class="school">Parul University, Gujarat, India</div>
+        </div>
+        <span class="when">Sep 2022 – May 2026</span>
+        <span class="score">CGPA 6.86</span>
+      </div>
+      <div class="edu-row">
+        <div>
+          <h3>Intermediate Education (M.P.C)</h3>
+          <div class="school">Sri Chaitanya Junior College, Nellore, India</div>
+        </div>
+        <span class="when">2020 – 2022</span>
+        <span class="score">CGPA 7.24</span>
+      </div>
+      <div class="edu-row">
+        <div>
+          <h3>Secondary Education (SSC)</h3>
+          <div class="school">Vivenkandha High School, Nellore, India</div>
+        </div>
+        <span class="when">2019 – 2020</span>
+        <span class="score">98%</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="misc">
+    <div class="section-head reveal"><h2>Additional information</h2></div>
+    <div class="misc-grid">
+      <div class="card reveal"><h4>Languages</h4><p>English, Hindi, Telugu</p></div>
+      <div class="card reveal"><h4>Creative tools</h4><p>Adobe Photoshop, After Effects, Lightroom</p></div>
+      <div class="card reveal"><h4>Hobbies</h4><p>Playing cricket, reading books, photography, video editing</p></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="card reveal">
+      <h2>Let's build something.</h2>
+      <p>Open to roles in AI, software development, and data-driven engineering.</p>
+      <div class="contact-row">
+        <a href="mailto:jirranaveen961@gmail.com">jirranaveen961@gmail.com</a>
+        <a href="tel:+917075483482">+91 70754 83482</a>
+      </div>
+    </div>
+    <div class="fine">© 2026 Naveen Jirra · Nellore, Andhra Pradesh, India</div>
+  </footer>
+
+</main>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  })();
+
+  (function(){
+    var btn = document.getElementById('menuBtn');
+    var list = document.getElementById('navList');
+    if(!btn || !list) return;
+    btn.addEventListener('click', function(){
+      var open = list.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    list.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        list.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open menu');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
